@@ -10,7 +10,7 @@
 
 `特定のアプリで実行を許可`の`アプリを追加`をクリックします。
 
-![](https://user-images.githubusercontent.com/13136817/153708703-ce68cca5-52e4-4115-a773-35777554cfdd.png)
+![](https://user-images.githubusercontent.com/13136817/153709198-5a1d01f2-8033-46ab-838e-96fdaf9367a4.png)
 
 最初に`条件`を設定します。<br>
 
