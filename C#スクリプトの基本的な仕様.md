@@ -76,10 +76,10 @@ C#スクリプトはアセンブリ（GACやDLL）の参照や他のスクリプ
 ## KeyToKeyの独自仕様
 
 C#スクリプトではKeyToKey独自のメソッドやプロパティ、イベントが実装されています。<br>
-細かなメンバ等については~~自動生成されたドキュメント~~を参照してください。
+細かなメンバ等については[自動生成されたドキュメント](https://x0oey6b8.github.io/KeyToKey-Web/documents/html/752e9d66-d338-6279-5053-6460fdcd1131.htm)を参照してください。
 
 ```csharp
-// @this @base に実装されているすべてのメンバがまとめられています（省略可能です）
+// @this @base に実装されているすべてのメンバがまとめられています（@this,@baseは省略可能です）
 @this.Down(Keys.A);
 @base.Up(Keys.A);
 
@@ -87,8 +87,65 @@ C#スクリプトではKeyToKey独自のメソッドやプロパティ、イベ�
 Down(Keys.A);
 ```
 
+## クラスにKeyToKey専用メンバを実装する
+
+実装したいクラスに `GlobalsBridge` を継承し、コンストラクタに `IGlobals` のインスタンスを渡します。<br>
+`IGlobals` のインスタンスは `@this` や `@base` プロパティで取得できます。
+
+```csharp
+var instance = new TestClass(@this);
+instance.Tap(Keys.A);
+
+public class TestClass : GlobalsBridge
+{
+    public TestClass(IGlobals globals) : base(globals)
+    {
+    }
+}
+```
+
 
 ## スクリプトの強制終了
 
-後で書きます。
+C#スクリプトはKeyToKeyの状態やその他条件によって強制終了するように作られています。<br>
+また、KeyToKey以外にもスクリプト内部で強制終了することも可能です。<br>
+強制終了前には必ず `Disposing` イベントが発生します。
+
+### 強制終了するタイミング
+
+C#スクリプトは以下の条件、タイミングで強制終了します。
+
+* プロファイルが無効状態になった時
+* アクティブウィンドウが実行できないウィンドウだった場合
+* プロファイルを再読込した時
+* マクロ割り当ての設定で「トリガーを離したときに実行中のマクロを終了させる」が有効になっていた場合、トグルモードが有効になっている場合はトリガーを再度押した時
+
+### 強制終了の制御
+
+強制終了は基本的にKeyToKeyが条件に従って行いますが、スクリプト内部から強制終了させることも可能です。
+
+```csharp
+// スクリプトから強制終了を行います。
+Abort();
+```
+
+一部条件の強制終了は無効にすることができます。
+
+```csharp
+// KeyToKey（プロファイル）が無効になったときの強制終了を無効にします（デフォルトはtrue）
+ScriptConfig.AbortWhenDisabled = false;
+
+// 実行できないウィンドウになった時の強制終了を無効にします（デフォルトはtrue）
+ScriptConfig.AbortWhenUnavailableProcess = false;
+```
+
+なお、[スタートアップマクロ](https://github.com/x0oey6B8/KeyToKey-Web/wiki/%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E6%99%82%E3%81%AB%E3%83%9E%E3%82%AF%E3%83%AD%E3%82%92%E5%AE%9F%E8%A1%8C)のオプションで `KeyToKeyの有効無効` をオフにした場合は`ScriptConfig.AbortWhenDisabled`が`false`に設定されます。<br>
+また、`実行許可`をオフにした場合は`ScriptConfig.AbortWhenUnavailableProcess`が`false`に設定されます。
+
+### ⚠️ 注意してほしいこと
+
+強制終了は実行中のスクリプトを終了させることができますが、スクリプト内でスレッドを生成していた場合そのスレッドはKeyToKeyによって強制終了されることはありません。<br>
+もしスレッドを生成している場合は適切な解放処理を行う必要があります。
+
+
 
