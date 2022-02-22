@@ -1,6 +1,7 @@
 
+### 使用方法はPCの場合は👉、スマホの場合👇
+
 * [ダウンロード](https://keytokey-dev.net/)
-* 使用方法はPCの場合は👉、スマホの場合👇
 * [質問](https://keytokey-dev.net/archives/32198975.html)
 * [要望](https://keytokey-dev.net/archives/32198990.html)
 * [不具合報告](https://keytokey-dev.net/archives/32198998.html)
