@@ -16,6 +16,7 @@
 |-|-|-|
 Profiles|フォルダ|個別の設定が「*.mcr」形式で保存されています。
 Controllers|フォルダ|コントローラーの設定ファイルが保存されています。
+GesturePatterns|フォルダ|ジェスチャーパターンの設定ファイルが保存されています。
 Scripts|フォルダ|C#スクリプトが保存されています。
 ScriptConfig.json|ファイル|C#スクリプトの設定ファイル
 ApplicationConfig.conf|ファイル|KeyToKey全体で共有する設定ファイル
