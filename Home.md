@@ -1,6 +1,8 @@
 
 ### 使用方法はPCの場合は👉、スマホの場合👇
 
+## リンク
+
 * [ダウンロード](https://keytokey-dev.net/)
 * [質問](https://keytokey-dev.net/archives/32198975.html)
 * [要望](https://keytokey-dev.net/archives/32198990.html)
