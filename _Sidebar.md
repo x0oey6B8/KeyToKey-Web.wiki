@@ -49,6 +49,6 @@
 * [[コントローラーの設定を行う]]
 * [[アクションおよびマクロの選択画面]]
 * [[キーとマウスの値一覧]]
-* [データの種類、値の指定方法、計算式、条件式](https://keytokey-dev.net/archives/2394618.html)
+* [[値の評価ルール]]
 * [仮想コントローラーとマッピングに関する設定や注意事項](https://keytokey-dev.net/archives/21536964.html)
 * [【タスクスケジューラ】PC起動時にKeyToKeyを起動（Youtube）](https://www.youtube.com/watch?v=ok51WVsF1k4)
