@@ -25,7 +25,7 @@
 
 1. [WASD.zip](https://github.com/x0oey6B8/KeyToKey-Web/files/8570656/WASD.zip)をダウンロード／展開します。
 2. 展開したフォルダの中にある`Utilities`フォルダをKeyToKeyのフォルダにある`Scripts`に入れます。
-3. 操作したいプロファイルの`__extension.csx`に以下のコードを一番上の行に追加して保存します（ファイルがどこにあるのかわからない方は[こちら](https://github.com/x0oey6B8/KeyToKey-Web/wiki/%E6%8B%A1%E5%BC%B5%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88#%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%82%92%E6%9B%B8%E3%81%8F%E5%A0%B4%E6%89%80)を見てください）<br>
+3. 操作を実行したいプロファイルの`__extension.csx`に以下のコードを一番上の行に追加して保存します（ファイルがどこにあるのかわからない方は[こちら](https://github.com/x0oey6B8/KeyToKey-Web/wiki/%E6%8B%A1%E5%BC%B5%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88#%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%82%92%E6%9B%B8%E3%81%8F%E5%A0%B4%E6%89%80)を見てください）<br>
 ```csharp
 #load "Scripts\Utilities\WASD.csx"
 ```
