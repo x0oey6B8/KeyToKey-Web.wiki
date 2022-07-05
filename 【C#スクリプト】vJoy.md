@@ -107,7 +107,7 @@ device.WithMapping.LeftStick.SetValueByAngle(angle: 90, 0.8);
 vJoyを操作するにはマッピング機能が vJoyの状態を上書きしてしまうのを事前に防ぐ必要がります。<br>
 操作する前にマッピングの停止を行い、操作し終わった後マッピングを再開させてください。<br>
 
-## Mapping プロパティ
+## Mappingプロパティ
 
 `WithMapping`プロパティが持つボタンやスティック、トリガー、十字キーといったプロパティはすべて `Mapping`プロパティを保有しておりマッピングの停止と再開は`Mapping`プロパテから行います。
 
