@@ -28,4 +28,3 @@ ApplicationConfig.conf|ファイル|KeyToKey全体で共有する設定ファイ
 * [要望](https://keytokey-dev.net/archives/32198990.html)
 * [不具合報告](https://keytokey-dev.net/archives/32198998.html)
 * [寄付のお願い](https://keytokey-dev.net/archives/32199296.html)
-* [【過去ログ】質問・要望・不具合報告](https://keytokey-dev.net/archives/質問・要望・不具合報告.html)
