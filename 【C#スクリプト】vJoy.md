@@ -53,7 +53,7 @@ var device = vJoy.PrimaryDevice;
 var device = vJoy.PrimaryDevice;
 
 // 接続されているかどうか
-if (device.IsConnected)
+if (!device.IsConnected)
 {
     // 接続
     device.Connect();
