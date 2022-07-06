@@ -233,7 +233,7 @@ device.WithMapping.RightStick.Neutral();
 
 ## Raw
 
-「スティックの操作」を参照してください。
+DirectInputにおけるトリガーは特定の軸（スティック）もしくはボタンであるため「スティックの操作」もしくは「ボタンの操作」を参照してください。
 
 ## WithMapping
 
