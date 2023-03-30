@@ -34,6 +34,8 @@
 
 ## 高精度／高負荷な待機処理を使用する
 
+⚠️ 現在はデフォルトで`true`に設定されています。
+
 ```csharp
 // キーボード関係の待機処理を高精度／高負荷にする
 WaitConfig.Wait.HighPrecision = true;
