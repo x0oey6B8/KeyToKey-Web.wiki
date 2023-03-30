@@ -1,14 +1,20 @@
 # 目次
 
-1. [イベント一覧](#イベント一覧)
-1. [キーとマウスの入力イベント](#キーとマウスの入力イベント)
-   1. [キーとマウスの入力イベントの注意事項](#キーとマウスの入力イベントの注意事項)
-   1. [KeyStateChangedイベント](#KeyStateChangedイベント)
-   1. [MouseMovingイベント](#MouseMovingイベント)
-   1. [Hookedイベント](#Hookedイベント)
-   1. [TriggerPressedイベント](#TriggerPressedイベント)
-   1. [TriggerReleasedイベント](#TriggerReleasedイベント)
-1. [Disposingイベント](#Disposingイベント)
+- [目次](#目次)
+- [イベント一覧](#イベント一覧)
+- [キーとマウスの入力イベント](#キーとマウスの入力イベント)
+  - [:warning: キーとマウスの入力イベントの注意事項 :warning:](#warning-キーとマウスの入力イベントの注意事項-warning)
+  - [KeyStateChanged イベント](#KeyStateChangedイベント)
+    - [イベント引数のメンバ](#イベント引数のメンバ)
+  - [MouseMoving イベント](#MouseMovingイベント)
+    - [イベント引数のメンバ](#イベント引数のメンバ)
+  - [Hooked イベント](#Hookedイベント)
+    - [イベント引数のメンバ](#イベント引数のメンバ)
+  - [TriggerPressed イベント](#TriggerPressedイベント)
+  - [TriggerReleased イベント](#TriggerReleasedイベント)
+  - [KeyPressed](#KeyPressed)
+  - [KeyPressed](#KeyPressed)
+- [Disposing イベント](#Disposingイベント)
 
 # イベント一覧
 
@@ -19,6 +25,8 @@
 | TriggerPressed               | トリガーが押されたら発生します。                                           |
 | TriggerReleased              | トリガーが離されたら発生します。                                           |
 | KeyStateChanged              | キーやマウスのボタン、ホイールをスクロール操作があった場合に発生します。   |
+| KeyPressed                   | キーやマウスが押されたら発生します。                                       |
+| KeyReleased                  | キーやマウスが離されたら発生します。                                       |
 | Hooked                       | キー、マウスのボタン、ホイール操作、マウスの移動があった場合に発生します。 |
 | MouseMoving                  | マウスの移動があった場合に発生します。                                     |
 | ControllerStateChanged       | コントローラーのボタンやスティックが入力されたら発生します                 |
@@ -41,7 +49,7 @@ Windows => KeyToKey => アクティブウィンドウ
 
 時間のかかる処理を行いたい場合は `Task.Run`などを使用して別のスレッドで処理を行ってください。
 
-## KeyStateChangedイベント
+## KeyStateChanged イベント
 
 `KeyStateChanged` はキーやマウスのボタン、ホイールをスクロール操作があった場合に発生します。
 
@@ -82,7 +90,7 @@ e.Convert(Keys.A, Keys.B, Keys.LControlKey, Keys.LAlt);
 e.Convert(Keys.A, Keys.B, () => @this.IsEnabled);
 ```
 
-## MouseMovingイベント
+## MouseMoving イベント
 
 `MouseMoving`イベントはマウスが移動したら発生します。
 
@@ -105,7 +113,7 @@ MouseMoving += (sender, e) =>
 | IsInjected   | :warning:フック使用時にのみ機能します。アプリによる移動かどうかを示します。値が`true`である場合キーがアプリによる移動であることを示します。値が`false`である場合はドライバレベルでの移動が行われたことを示します。なお、KeyToKey 以外の（WindowsAPI を使用する）アプリからの移動でも値が`true`になります。 |
 | IsCancel     | :warning:フック使用時にのみ機能します。移動をキャンセルするかどうかを設定します。入力をキャンセルする場合は 値を`true`に設定します。                                                                                                                                                                       |
 
-## Hookedイベント
+## Hooked イベント
 
 :warning:フック使用時にのみ機能します。
 
@@ -153,28 +161,62 @@ e.Convert(Keys.A, Keys.B, Keys.LControlKey, Keys.LAlt);
 e.Convert(Keys.A, Keys.B, () => @this.IsEnabled);
 ```
 
-## TriggerPressedイベント
+## TriggerPressed イベント
 
 `TriggerPressed`イベントはトリガーが押されたときに発生します。
 
 ```csharp
 TriggerPressed += (sender, e) =>
 {
-
 };
 ```
 
-## TriggerReleasedイベント
+## TriggerReleased イベント
 
 `TriggerPressed`イベントはトリガーが離されたときに発生します。
 
 ```csharp
 TriggerReleased += (sender, e) =>
 {
-
 };
 ```
 
-# Disposingイベント
+## KeyPressed
+
+キー／マウスが押された時に発生します。
+
+```csharp
+KeyPressed += (sender, e) =>
+{
+    // キー
+    var key = e.Key;
+
+    // アプリから入力されたかどうか
+    var isInjected = e.IsInjected;
+
+    // 入力キャンセル
+    e.IsCancel = true;
+};
+```
+
+## KeyPressed
+
+キー／マウスが離された時に発生します。
+
+```csharp
+KeyReleased += (sender, e) =>
+{
+    // キー
+    var key = e.Key;
+
+    // アプリから入力されたかどうか
+    var isInjected = e.IsInjected;
+
+    // 入力キャンセル
+    e.IsCancel = true;
+};
+```
+
+# Disposing イベント
 
 `Disposing`イベントに関しては[C#スクリプトの基本的な仕様#スクリプトの強制終了](https://github.com/x0oey6B8/KeyToKey-Web/wiki/C%23%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%AE%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BB%95%E6%A7%98#%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%AE%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86)を参照してください。
