@@ -138,7 +138,7 @@ public class TestClass : GlobalsBridge
 }
 ```
 
-クラス外に専用メンバを公開する必要がない場合は、`IGlobals`のインスタンスからアクセスすることもできます。
+クラス外に専用メンバを公開する必要がない場合は、`IGlobals`のインスタンスから専用メンバにアクセスすることもできます。
 
 ```csharp
 var instance = new TestClass(@this);
