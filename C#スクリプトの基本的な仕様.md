@@ -119,8 +119,6 @@ Down(Keys.A);
 使用方法についてはスクリプトエディタの「ヘルプ」を見てください。
 ![](https://user-images.githubusercontent.com/13136817/154738583-0875aa69-5710-4034-9f17-ea35a2a9478c.png)
 
-細かい型情報などについては[自動生成されたドキュメント](https://x0oey6b8.github.io/KeyToKey-Web/documents/html/752e9d66-d338-6279-5053-6460fdcd1131.htm)を参照してください。
-
 ## クラスにKeyToKey専用メンバを実装する
 
 実装したいクラスに `GlobalsBridge` を継承し、コンストラクタに `IGlobals` のインスタンスを渡します。<br>
