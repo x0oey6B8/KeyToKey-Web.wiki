@@ -84,8 +84,7 @@ C#スクリプトはアセンブリ（GAC や DLL）の参照や他のスクリ�
 
 ## KeyToKeyの独自仕様
 
-C#スクリプトでは KeyToKey 独自のメソッドやプロパティ、イベントが実装されています。<br>
-細かなメンバ等については[自動生成されたドキュメント](https://x0oey6b8.github.io/KeyToKey-Web/documents/html/752e9d66-d338-6279-5053-6460fdcd1131.htm)を参照してください。
+C#スクリプトではKeyToKey独自のメソッドやプロパティ、イベントを使用することができます。<br>
 
 ```csharp
 // @this @base に実装されているすべてのメンバがまとめられています（@this,@baseは省略可能です）
@@ -95,6 +94,11 @@ C#スクリプトでは KeyToKey 独自のメソッドやプロパティ、イ�
 // @this @base は省略可
 Down(Keys.A);
 ```
+
+使用方法についてはスクリプトエディタの「ヘルプ」を見てください。
+![](https://user-images.githubusercontent.com/13136817/154738583-0875aa69-5710-4034-9f17-ea35a2a9478c.png)
+
+細かい型情報などについては[自動生成されたドキュメント](https://x0oey6b8.github.io/KeyToKey-Web/documents/html/752e9d66-d338-6279-5053-6460fdcd1131.htm)を参照してください。
 
 ## クラスにKeyToKey専用メンバを実装する
 
