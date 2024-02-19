@@ -11,7 +11,7 @@
 1. [スクリプトの強制終了](#スクリプトの強制終了)
    1. [強制終了するタイミング](#強制終了するタイミング)
    1. [強制終了の制御](#強制終了の制御)
-   1. [注意してほしいこと](#%EF%B8%8F-注意してほしいこと)
+   1. [注意](#%EF%B8%8F-注意)
 1. [変数（KeyToKey）](#変数KeyToKey)
 
 ## 基本的な仕様
@@ -172,7 +172,7 @@ ScriptConfig.AbortWhenUnavailableProcess = false;
 なお、[スタートアップマクロ](https://github.com/x0oey6B8/KeyToKey-Web/wiki/%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E6%99%82%E3%81%AB%E3%83%9E%E3%82%AF%E3%83%AD%E3%82%92%E5%AE%9F%E8%A1%8C)のオプションで `KeyToKeyの有効無効` をオフにした場合は`ScriptConfig.AbortWhenDisabled`が`false`に設定されます。<br>
 また、`実行許可`をオフにした場合は`ScriptConfig.AbortWhenUnavailableProcess`が`false`に設定されます。
 
-### ⚠️ 注意してほしいこと
+### ⚠️ 注意
 
 強制終了は実行中のスクリプトを終了させることができますが、スクリプト内でスレッドを生成していた場合そのスレッドは KeyToKey によって強制終了されることはありません。<br>
 もしスレッドを生成している場合は適切な解放処理を行う必要があります。
