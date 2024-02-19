@@ -113,6 +113,28 @@ public class TestClass : GlobalsBridge
 }
 ```
 
+クラス外に専用メンバを公開する必要がない場合は、`IGlobals`のインスタンスからアクセスすることもできます。
+
+```csharp
+var instance = new TestClass(@this);
+instance.DoSomething();
+
+public class TestClass
+{
+    private readonly IGlobals _globals;
+
+    public TestClass(IGlobals globals)
+    {
+        _globals = globals;
+    }
+    
+    public void DoSomething()
+    {
+        _globals.Key.A.Tap();
+    }
+}
+```
+
 ## スクリプトの強制終了
 
 C#スクリプトは KeyToKey の状態やその他条件によって強制終了するように作られています。<br>
