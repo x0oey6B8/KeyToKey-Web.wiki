@@ -1,3 +1,5 @@
+# To some people
+**This software is supported only Japanese(language)**
 
 ## 使用方法
 
