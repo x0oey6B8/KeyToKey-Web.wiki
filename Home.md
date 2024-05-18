@@ -1,6 +1,6 @@
 # To some people
 **This software is supported only Japanese(language)**
-
+and I have no plans to support English or else in the future.
 ## 使用方法
 
 PCの場合は👉から、スマホの場合は👇から
