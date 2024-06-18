@@ -6,11 +6,14 @@
 1. [導入](#導入)
     1. [補足](#補足)
 1. [引数](#引数)
+1. [カスタマイズ](#カスタマイズ)
+    1. [カスタムクラスと実行](#カスタムクラスと実行)
+        1. [カスタムコード](#カスタムコード)
 
 # 概要
 
-キーボードで仮想XInputコントローラーのスティックと十字キーを操作する方法（マクロ）を説明します。<br>
-この方法では上下左右の4方向だけでなく斜め入力を含めた8方向に対応します。<br>
+キーボードのWASDで仮想コントローラーのスティック、もしくは、十字キーを8方向に操作する方法（マクロ）を説明します。<br>
+なお、ここでは方法では仮想XInputコントローラーを使用しますが、それ以外のコントローラーを使用する場合は、[カスタマイズ](#カスタマイズ)をご覧ください。<br>
 
 ⚠️ 仮想XInputコントローラーのインストールを終え、デバイスを有効にしていることが前提として説明します。
 
@@ -50,6 +53,102 @@
 | WASD       | 初期値のWASDを変えることで好きなキーを使用できます     |
 
 ![image](https://user-images.githubusercontent.com/13136817/165486725-44383281-da50-418c-a788-868637dc7ab0.png)
+
+# カスタマイズ
+
+ここではXInput以外の仮想コントローラーを入力したい場合の方法を紹介しますが`C#`の知識が必要になりますのでご了承ください。<br>
+[WASD.zip](https://github.com/x0oey6B8/KeyToKey-Web/files/8570656/WASD.zip)が導入されれていることが前提となりますので、まだの方は[導入](#導入)を御覧ください。<br>
+
+## カスタムクラスと実行
+
+ここではカスタムクラスを定義し、WASDの入力方向に対して処理を実行する方法を下記のコードを使って説明します。<br>
+また、今回の例ではDualShock4の左スティックをWASDで操作するコードを例を紹介します。<br>
+<br>
+はじめに `#load scripts\Utilities\WASD.csx`でコアとなる`WASD`クラスを使用できる状態にします。<br>
+`WASD`クラスはWASDを入力したときに各方向に対して任意の処理を行うことができます。<br>
+`WASDでDualShock4の左スティックを操作`クラスを定義し、`WASD`クラスを継承します。<br>
+派生クラスでは各入力メソッドを`override`し、DualShock4のスティック操作の入力を記述します。<br>
+最後に、クラスをインスタンス化し`Start`を実行することでWASDの入力方向にDualShock4の左スティックを入力することができます。<br>
+
+### カスタムコード
+```csharp
+// ファイルの一番先頭に書きます
+#load "scripts\Utilities\WASD.csx"
+
+// 下記に定義したDualShock4の左スティックを操作するクラスをインスタンス化
+var wasd = new WASDでDualShock4の左スティックを操作(@this);
+
+// wasdで入力できるようにする
+wasd.Start();
+
+// スクリプトが終了しないように待つ
+Wait();
+
+
+// カスタムクラス
+public class WASDでDualShock4の左スティックを操作 : WASD
+{
+    // コンストラクタ
+    public WASDでDualShock4の左スティックを操作(IGlobals g) : base(g)
+    {
+    }
+
+    // 何も押されてない場合
+    protected override void Neutral()
+    {
+        DualShock4.LeftStick.Neutralize();
+    }
+
+    // Wが押された場合
+    protected override void Up()
+    {
+        DualShock4.LeftStick.Up();
+    }
+
+    // Aが押された場合
+    protected override void Left()
+    {
+        DualShock4.LeftStick.Left();
+    }
+
+    // Sが押された場合
+    protected override void Down()
+    {
+        DualShock4.LeftStick.Down();
+    }
+
+    // Dが押された場合
+    protected override void Right()
+    {
+        DualShock4.LeftStick.Right();
+    }
+    
+    // S,Aが押された場合
+    protected override void DownLeft()
+    {
+        DualShock4.LeftStick.DownLeft();
+    }
+
+    // S,Dが押された場合
+    protected override void DownRight()
+    {
+        DualShock4.LeftStick.DownRight();
+    }
+
+    // W,Aが押された場合
+    protected override void UpLeft()
+    {
+        DualShock4.LeftStick.UpLeft();
+    }
+
+    // W,Dが押された場合
+    protected override void UpRight()
+    {
+        DualShock4.LeftStick.UpRight();
+    }
+}
+
+```
 
 
 
