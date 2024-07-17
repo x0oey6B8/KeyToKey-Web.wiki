@@ -9,7 +9,7 @@ PCの場合は👉から、スマホの場合は👇から
 ## 動作環境
 
 * 動作確認済みOS：Windows11 64bit
-* 必要なソフトウェア: [.Net Framework4.8](https://support.microsoft.com/ja-jp/help/4503548/microsoft-net-framework-4-8-offline-installer-for-windows) 以上
+* 必要なソフトウェア: [.Net Framework4.8](https://support.microsoft.com/ja-jp/help/4503548/microsoft-net-framework-4-8-offline-installer-for-windows) 以上｜`Microsoft Edge WebView2 Runtime`のインストール
 * ⚠️ 管理者権限が必要です
 
 
